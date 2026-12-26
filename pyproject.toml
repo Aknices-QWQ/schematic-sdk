@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schematic-sdk"
+version = "0.1.0"
+description = "Programmable schematic editing for JLCEDA Pro"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6,<7"]
+
+[project.scripts]
+schematic = "schematic.cli:main"
+
+[tool.setuptools.package-data]
+schematic = ["native.js"]
+
+[tool.setuptools.packages.find]
+include = ["schematic*"]
